@@ -27,17 +27,20 @@
           <span id="healthBadge" class="badge">Checking config...</span>
         </div>
         <div class="action-row top-actions">
-          <button id="loadDemoBtn" class="ghost-action">Use bundled demo images</button>
+          <button id="loadDemoBtn" class="ghost-action">H&amp;M preset</button>
           <label class="ghost-upload">
             <span>Replace with my own images</span>
             <input id="imageInput" type="file" accept="image/*" multiple />
           </label>
         </div>
-        <label class="upload">
-          <span>Bundled references are loaded automatically. You can also replace them with 1 to 5 images.</span>
-        </label>
-        <p class="field-note">Works on desktop and phone. Camera images and gallery uploads are both fine.</p>
-        <div id="previewGrid" class="preview-grid"></div>
+        <button id="presetCard" class="preset-card" type="button">
+          <div class="preset-copy">
+            <span class="preset-kicker">Preset</span>
+            <strong>H&amp;M</strong>
+            <span id="presetMeta" class="preset-meta">5 bundled references</span>
+          </div>
+          <div id="previewGrid" class="preset-thumbs"></div>
+        </button>
         <div class="action-row">
           <button id="analyzeBtn" class="action" disabled>Analyze and save markdown</button>
         </div>

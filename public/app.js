@@ -1,6 +1,8 @@
 const imageInput = document.querySelector("#imageInput");
 const previewGrid = document.querySelector("#previewGrid");
 const loadDemoBtn = document.querySelector("#loadDemoBtn");
+const presetCard = document.querySelector("#presetCard");
+const presetMeta = document.querySelector("#presetMeta");
 const analyzeBtn = document.querySelector("#analyzeBtn");
 const analyzeStatus = document.querySelector("#analyzeStatus");
 const analyzeError = document.querySelector("#analyzeError");
@@ -50,6 +52,10 @@ imageInput.addEventListener("change", () => {
 });
 
 loadDemoBtn.addEventListener("click", async () => {
+  await loadBundledDemoImages();
+});
+
+presetCard.addEventListener("click", async () => {
   await loadBundledDemoImages();
 });
 
@@ -194,17 +200,13 @@ function renderPreviews() {
   previewGrid.innerHTML = "";
 
   for (const file of selectedFiles) {
-    const tile = document.createElement("article");
-    tile.className = "preview-tile";
+    const tile = document.createElement("div");
+    tile.className = "thumb-chip";
 
     const img = document.createElement("img");
     img.src = URL.createObjectURL(file);
     img.alt = file.name;
-
-    const caption = document.createElement("p");
-    caption.textContent = file.name;
-
-    tile.append(img, caption);
+    tile.append(img);
     previewGrid.append(tile);
   }
 }
@@ -346,6 +348,14 @@ function syncSelectionState(statusMessage) {
   analyzeBtn.disabled = selectedFiles.length < 1 || selectedFiles.length > 5;
   generateBtn.disabled = !markdownOutput.value.trim();
   analyzeStatus.textContent = statusMessage;
+
+  if (selectedFiles.length > 0 && selectedFiles[0]?.name?.startsWith("demo-")) {
+    presetMeta.textContent = `${selectedFiles.length} bundled references`;
+  } else if (selectedFiles.length > 0) {
+    presetMeta.textContent = `${selectedFiles.length} custom reference image(s)`;
+  } else {
+    presetMeta.textContent = "No references selected";
+  }
 }
 
 function restoreDrafts() {
