@@ -106,6 +106,53 @@ body::before {
   font-size: 1.45rem;
 }
 
+.expandable {
+  width: 100%;
+}
+
+.expandable-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.expandable-summary::-webkit-details-marker {
+  display: none;
+}
+
+.expandable-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.expandable-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.expandable-arrow {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-right: 2px solid rgba(29, 26, 23, 0.72);
+  border-bottom: 2px solid rgba(29, 26, 23, 0.72);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.expandable[open] .expandable-arrow {
+  transform: rotate(225deg);
+}
+
+.expandable-body {
+  margin-top: 16px;
+}
+
 .badge,
 .meta {
   color: var(--muted);
@@ -327,6 +374,16 @@ body::before {
   .panel-head {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .expandable-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expandable-meta-row {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .hero h1 {

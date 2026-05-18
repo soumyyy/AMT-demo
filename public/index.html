@@ -35,8 +35,8 @@
         </div>
         <button id="presetCard" class="preset-card" type="button">
           <div class="preset-copy">
-            <span class="preset-kicker">Preset</span>
-            <strong>H&amp;M</strong>
+            <span id="presetKicker" class="preset-kicker">Preset</span>
+            <strong id="presetTitle">H&amp;M</strong>
             <span id="presetMeta" class="preset-meta">5 bundled references</span>
           </div>
           <div id="previewGrid" class="preset-thumbs"></div>
@@ -49,19 +49,26 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head">
-          <h2>2. Learned markdown</h2>
-          <span id="savedPaths" class="meta"></span>
-        </div>
-        <textarea
-          id="markdownOutput"
-          class="markdown"
-          placeholder="Gemini learnings will appear here. You can edit them before generating."
-        ></textarea>
-        <div class="action-row">
-          <button id="downloadMarkdownBtn" class="ghost-action" disabled>Download .md</button>
-          <button id="copyMarkdownBtn" class="ghost-action" disabled>Copy markdown</button>
-        </div>
+        <details id="markdownPanel" class="expandable" open>
+          <summary class="expandable-summary">
+            <span class="expandable-title">2. Learned markdown</span>
+            <span class="expandable-meta-row">
+              <span id="savedPaths" class="meta"></span>
+              <span class="expandable-arrow" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="expandable-body">
+            <textarea
+              id="markdownOutput"
+              class="markdown"
+              placeholder="Gemini learnings will appear here. You can edit them before generating."
+            ></textarea>
+            <div class="action-row">
+              <button id="downloadMarkdownBtn" class="ghost-action" disabled>Download .md</button>
+              <button id="copyMarkdownBtn" class="ghost-action" disabled>Copy markdown</button>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section class="panel">

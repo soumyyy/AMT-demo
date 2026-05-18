@@ -2,10 +2,13 @@ const imageInput = document.querySelector("#imageInput");
 const previewGrid = document.querySelector("#previewGrid");
 const loadDemoBtn = document.querySelector("#loadDemoBtn");
 const presetCard = document.querySelector("#presetCard");
+const presetKicker = document.querySelector("#presetKicker");
+const presetTitle = document.querySelector("#presetTitle");
 const presetMeta = document.querySelector("#presetMeta");
 const analyzeBtn = document.querySelector("#analyzeBtn");
 const analyzeStatus = document.querySelector("#analyzeStatus");
 const analyzeError = document.querySelector("#analyzeError");
+const markdownPanel = document.querySelector("#markdownPanel");
 const markdownOutput = document.querySelector("#markdownOutput");
 const savedPaths = document.querySelector("#savedPaths");
 const downloadMarkdownBtn = document.querySelector("#downloadMarkdownBtn");
@@ -42,6 +45,7 @@ imageInput.addEventListener("change", () => {
   clearError(analyzeError);
   selectedFiles = Array.from(imageInput.files || []).slice(0, 5);
   renderPreviews();
+  markdownPanel.open = true;
   syncSelectionState(
     (imageInput.files || []).length > 5
       ? "Only the first 5 uploaded images will be used."
@@ -76,6 +80,7 @@ analyzeBtn.addEventListener("click", async () => {
     const response = await postJson("/api/analyze", { images });
 
     markdownOutput.value = response.markdown || "";
+    markdownPanel.open = true;
     currentMarkdownDownload = response.download || null;
     updateMarkdownActions();
     persistDrafts();
@@ -223,6 +228,7 @@ async function loadBundledDemoImages(options = {}) {
     selectedFiles = await Promise.all(DEMO_IMAGES.map(fetchDemoImageAsFile));
     imageInput.value = "";
     renderPreviews();
+    markdownPanel.open = true;
     syncSelectionState(`${selectedFiles.length} bundled demo image(s) loaded and ready.`);
   } catch (error) {
     selectedFiles = [];
@@ -350,11 +356,21 @@ function syncSelectionState(statusMessage) {
   analyzeStatus.textContent = statusMessage;
 
   if (selectedFiles.length > 0 && selectedFiles[0]?.name?.startsWith("demo-")) {
+    presetKicker.textContent = "Preset";
+    presetTitle.textContent = "H&M";
     presetMeta.textContent = `${selectedFiles.length} bundled references`;
+    loadDemoBtn.textContent = "H&M preset";
   } else if (selectedFiles.length > 0) {
+    presetKicker.textContent = "Custom";
+    presetTitle.textContent =
+      selectedFiles.length === 1 ? selectedFiles[0].name : "Your images";
     presetMeta.textContent = `${selectedFiles.length} custom reference image(s)`;
+    loadDemoBtn.textContent = "Reload H&M preset";
   } else {
+    presetKicker.textContent = "Preset";
+    presetTitle.textContent = "H&M";
     presetMeta.textContent = "No references selected";
+    loadDemoBtn.textContent = "H&M preset";
   }
 }
 
