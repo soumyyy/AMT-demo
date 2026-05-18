@@ -1,0 +1,14 @@
+{
+  "name": "llm2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check api/health.mjs && node --check api/analyze.mjs && node --check api/generate.mjs && node --check src/api-core.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

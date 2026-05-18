@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>llm2 | Gemini Image Learner</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Gemini image workflow</p>
+        <h1>Learn from up to 5 images, save the style as markdown, then generate a new one.</h1>
+        <p class="intro">
+          Start with the built-in five-image demo set, let Gemini extract the reusable visual language, and
+          generate a fresh image from that learned profile plus your prompt.
+        </p>
+        <p class="hero-note">
+          Built as a lightweight demo. On hosted deployments, markdown and images can be downloaded
+          directly to your device.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>1. Reference images</h2>
+          <span id="healthBadge" class="badge">Checking config...</span>
+        </div>
+        <div class="action-row top-actions">
+          <button id="loadDemoBtn" class="ghost-action">Use bundled demo images</button>
+          <label class="ghost-upload">
+            <span>Replace with my own images</span>
+            <input id="imageInput" type="file" accept="image/*" multiple />
+          </label>
+        </div>
+        <label class="upload">
+          <span>Bundled references are loaded automatically. You can also replace them with 1 to 5 images.</span>
+        </label>
+        <p class="field-note">Works on desktop and phone. Camera images and gallery uploads are both fine.</p>
+        <div id="previewGrid" class="preview-grid"></div>
+        <div class="action-row">
+          <button id="analyzeBtn" class="action" disabled>Analyze and save markdown</button>
+        </div>
+        <p id="analyzeStatus" class="status"></p>
+        <div id="analyzeError" class="error-box hidden" role="alert"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>2. Learned markdown</h2>
+          <span id="savedPaths" class="meta"></span>
+        </div>
+        <textarea
+          id="markdownOutput"
+          class="markdown"
+          placeholder="Gemini learnings will appear here. You can edit them before generating."
+        ></textarea>
+        <div class="action-row">
+          <button id="downloadMarkdownBtn" class="ghost-action" disabled>Download .md</button>
+          <button id="copyMarkdownBtn" class="ghost-action" disabled>Copy markdown</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>3. Generate a new image</h2>
+        </div>
+        <textarea
+          id="promptInput"
+          class="prompt"
+          placeholder="Describe the new image you want using the learned style."
+        ></textarea>
+        <div class="action-row">
+          <button id="generateBtn" class="action alt" disabled>Generate image</button>
+        </div>
+        <p id="generateStatus" class="status"></p>
+        <div id="generateError" class="error-box hidden" role="alert"></div>
+        <div id="resultCard" class="result-card hidden">
+          <img id="resultImage" alt="Generated result" />
+          <p id="resultMeta" class="meta"></p>
+          <p id="resultNote" class="note"></p>
+          <div class="action-row">
+            <button id="downloadImageBtn" class="ghost-action" disabled>Download image</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>
